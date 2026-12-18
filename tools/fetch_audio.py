@@ -50,7 +50,7 @@ def download(url, target):
                 out.write(block)
                 done += len(block)
                 percent = int(done * 100 / total) if total else 0
-                if percent != last and percent % 5 == 0:
+                if percent != last:
                     print(f"    {percent}%  ({done / 1e6:.0f} of {total / 1e6:.0f} MB)", flush=True)
                     last = percent
     partial.rename(target)
